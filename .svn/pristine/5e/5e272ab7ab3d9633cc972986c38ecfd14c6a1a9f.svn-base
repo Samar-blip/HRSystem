@@ -1,0 +1,20 @@
+﻿using Domain.Entity;
+using Domain.Repository;
+using Microsoft.AspNetCore.Mvc;
+
+namespace WebApplication1.Controllers
+{
+    public class UsersControllers : Controller
+    {
+        public readonly UsersRepository usersRepository;
+        public UsersControllers(UsersRepository usersRepository)
+        {
+            this.usersRepository = usersRepository;
+        }
+        [HttpGet("Login")]
+        public Users Login(Users users)
+        {
+            return usersRepository.Login(users);
+        }
+    }
+}

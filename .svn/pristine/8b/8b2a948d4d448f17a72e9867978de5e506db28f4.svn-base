@@ -1,0 +1,70 @@
+﻿using Application.Common;
+using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Mvc;
+
+namespace WebApplication1.Controllers
+{
+    [ApiController]
+    [Route("[controller]/[action]")]
+    public class FileController : ControllerBase
+    {
+        private readonly IFileService _fileService;
+
+        public FileController(IFileService fileService)
+        {
+            _fileService = fileService;
+        }
+
+        /// <summary>
+        /// 上传照片
+        /// </summary>
+        [HttpPost]
+        public async Task<IActionResult> UploadPhoto(IFormFile file)
+        {
+            try
+            {
+                if (file == null || file.Length == 0)
+                    return BadRequest(new { code = 400, message = "请选择文件" });
+
+                // 检查文件类型
+                var allowedExtensions = new[] { ".jpg", ".jpeg", ".png", ".gif", ".bmp" };
+                var fileExtension = System.IO.Path.GetExtension(file.FileName).ToLower();
+
+                if (!allowedExtensions.Contains(fileExtension))
+                    return BadRequest(new { code = 400, message = "只支持图片文件（jpg、jpeg、png、gif、bmp）" });
+
+                // 检查文件大小（限制为5MB）
+                if (file.Length > 5 * 1024 * 1024)
+                    return BadRequest(new { code = 400, message = "文件大小不能超过5MB" });
+
+                var filePath = await _fileService.UploadFileAsync(file, "photos");
+
+                return Ok(new { code = 200, data = filePath, message = "上传成功" });
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, new { code = 500, message = $"上传失败：{ex.Message}" });
+            }
+        }
+
+        /// <summary>
+        /// 删除照片
+        /// </summary>
+        [HttpPost]
+        public IActionResult DeletePhoto(string filePath)
+        {
+            try
+            {
+                var result = _fileService.DeleteFile(filePath);
+                if (result)
+                    return Ok(new { code = 200, message = "删除成功" });
+                else
+                    return BadRequest(new { code = 400, message = "删除失败" });
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, new { code = 500, message = $"删除失败：{ex.Message}" });
+            }
+        }
+    }
+}

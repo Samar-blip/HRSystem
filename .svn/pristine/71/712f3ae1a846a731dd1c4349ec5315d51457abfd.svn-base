@@ -1,0 +1,20 @@
+﻿using Domain.Entity;
+using Domain.Repository;
+using SqlCore;
+
+namespace EFCore.Repositorys
+{
+    public class Config_file_first_kindRepositorys : IConfig_file_first_kindResitory
+    {
+        private readonly SqlSugarUsersContext _context;
+
+        public Config_file_first_kindRepositorys(SqlSugarUsersContext context)
+        {
+            _context = context;
+        }
+        public List<ConfigFileFirstKind> select()
+        {
+            return _context.sqlSugarClient.Queryable<ConfigFileFirstKind>().ToList();
+        }
+    }
+}

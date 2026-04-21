@@ -1,0 +1,13 @@
+﻿using SqlSugar;
+namespace Domain.Entity
+{
+    [SugarTable("Users")]
+    public class Users
+    {
+        [SugarColumn(IsPrimaryKey = true, IsIdentity = true)]
+        public int U_id { get; set; }
+        public string U_name { get; set; }
+        public string U_true_name { get; set; }
+        public string U_password { get; set; }
+    }
+}

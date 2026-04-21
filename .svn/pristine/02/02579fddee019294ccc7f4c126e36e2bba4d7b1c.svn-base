@@ -1,0 +1,23 @@
+﻿using Domain.Entity;
+
+namespace Application.HumanFileService
+{
+    public interface IHumanFileService
+    {
+        int Add(HumanFileAddDto addDto);
+
+        int Update(HumanFileUpdateDto updateDto);
+
+        FenYe<HumanFileSelectDto> Select(int page, int size, string keyword = "", short? checkStatus = null);
+
+        HumanFileSelectDto GetById(short id);
+
+        int Check(short id, short status, string checker, string checkComment = "");
+
+        int Delete(short id, string deleter);
+
+        int Recover(short id, string recoverer);
+
+        int DeletePermanently(short id);
+    }
+}

@@ -1,0 +1,35 @@
+﻿using Application.EngagemajorreleaseService;
+using Microsoft.AspNetCore.Mvc;
+
+namespace WebApplication1.Controllers
+{
+    [ApiController]
+    [Route("[controller]/[action]")]
+    public class EngagemajorreleaseControllers : ControllerBase
+    {
+        public readonly IEngagemajorreleaseService service;
+
+        public EngagemajorreleaseControllers(IEngagemajorreleaseService service)
+        {
+            this.service = service;
+        }
+
+        /// <summary>
+        /// 添加职位发布
+        /// </summary>
+        [HttpPut]
+        public int Add(EngagemajorreleaseAddDto majorRelease)
+        {
+           return service.Add(majorRelease);
+        }
+
+        /// <summary>
+        /// 查询职位发布
+        /// </summary>
+        [HttpPost]
+        public List<EngagemajorreleaseSelectDto> Select()
+        {
+            return service.Select();
+        }
+    }
+}

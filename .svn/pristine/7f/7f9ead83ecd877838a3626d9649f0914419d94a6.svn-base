@@ -1,0 +1,74 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace Application.HumanFileService
+{
+    /// <summary>
+    /// 人力资源档案添加
+    /// </summary>
+    public class HumanFileAddDto
+    {
+        // ============== 机构信息 ==============
+        public string First_kind_id { get; set; }           // I级机构编号
+        public string First_kind_name { get; set; }         // I级机构名称
+        public string Second_kind_id { get; set; }          // II级机构编号
+        public string Second_kind_name { get; set; }        // II级机构名称
+        public string Third_kind_id { get; set; }           // III级机构编号
+        public string Third_kind_name { get; set; }         // III级机构名称
+
+        // ============== 职位信息 ==============
+        public string Human_major_kind_id { get; set; }     // 职位分类编号
+        public string Human_major_kind_name { get; set; }   // 职位分类名称
+        public string Human_major_id { get; set; }          // 职位编号
+        public string Hunma_major_name { get; set; }        // 职位名称
+        public string Human_pro_designation { get; set; }   // 职称
+
+        // ============== 个人信息 ==============
+        public string Human_name { get; set; }              // 姓名
+        public string Human_sex { get; set; }               // 性别
+        public string Human_email { get; set; }             // EMAIL
+        public string Human_telephone { get; set; }         // 电话
+        public string Human_qq { get; set; }                // QQ
+        public string Human_mobilephone { get; set; }       // 手机
+        public string Human_address { get; set; }           // 住址
+        public string Human_postcode { get; set; }          // 邮编
+        public string Human_nationality { get; set; }       // 国籍
+        public string Human_birthplace { get; set; }        // 出生地
+        public DateTime? Human_birthday { get; set; }       // 生日
+        public string Human_race { get; set; }              // 民族
+        public string Human_religion { get; set; }          // 宗教信仰
+        public string Human_party { get; set; }             // 政治面貌
+        public string Human_id_card { get; set; }           // 身份证号码
+        public string Human_society_security_id { get; set; } // 社会保障号码
+        public short? Human_age { get; set; }               // 年龄
+
+        // ============== 教育信息 ==============
+        public string Human_educated_degree { get; set; }   // 学历
+        public short? Human_educated_years { get; set; }    // 教育年限
+        public string Human_educated_major { get; set; }    // 学历专业
+
+        // ============== 薪酬信息 ==============
+        public string Salary_standard_id { get; set; }      // 薪酬标准编号
+        public string Salary_standard_name { get; set; }    // 薪酬标准名称
+        public string Human_bank { get; set; }              // 开户行
+        public string Human_account { get; set; }           // 银行帐号
+
+        // ============== 特长爱好 ==============
+        public string Human_speciality { get; set; }        // 特长
+        public string Human_hobby { get; set; }             // 爱好
+
+        // ============== 履历备注 ==============
+        public string Human_histroy_records { get; set; }   // 个人履历
+        public string Human_family_membership { get; set; } // 家庭关系信息
+        public string Remark { get; set; }                  // 备注
+
+        // ============== 系统信息 ==============
+        public string Register { get; set; }                // 登记人
+        public DateTime? Regist_time { get; set; }          // 登记时间
+        public short? Check_status { get; set; }            // 复核状态 0-待复核 1-已复核
+        public bool? Human_file_status { get; set; }        // 档案状态 true-有效 false-无效
+    }
+}

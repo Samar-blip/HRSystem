@@ -1,0 +1,86 @@
+﻿using AutoMapper;
+using Domain.Entity;
+using Domain.Repository;
+
+namespace Application.MajorChangeService
+{
+    public class MajorChangeService : IMajorChangeServices
+    {
+        private IMajorChangeRepository majorChangeRepository;
+        private readonly IMapper mapper;
+        public MajorChangeService(IMajorChangeRepository majorChangeRepository, IMapper mapper)
+        {
+            this.majorChangeRepository = majorChangeRepository;
+            this.mapper = mapper;
+        }
+
+        public int Add(MajorChangeAddDto addDto)
+        {
+            var entity = mapper.Map<MajorChange>(addDto);
+            return majorChangeRepository.Add(entity);
+        }
+
+        public FenYe<MajorChangeSelectDto> SelectAll(int PageSize, int PageNum)
+        {
+            var result = majorChangeRepository.SelectAll(PageSize, PageNum, 0);
+
+            return new FenYe<MajorChangeSelectDto>
+            {
+                Total = result.Total,
+                Data = mapper.Map<List<MajorChangeSelectDto>>(result.Data)
+            };
+        }
+
+        public int Update(MajorChangeUpdateDto updateDto)
+        {
+            var entity = mapper.Map<MajorChange>(updateDto);
+
+            // 如果前端没传时间，自动设置当前时间
+            if (!entity.Check_time.HasValue)
+            {
+                entity.Check_time = DateTime.Now;
+            }
+
+            // 调用 Repository 的 Update 方法（实际是更新审核字段）
+            return majorChangeRepository.Update(entity);
+
+        }
+
+        public FenYe<MajorChangeSelectDto> Query(
+            string first_kind_id, string first_kind_name,
+            string second_kind_id, string second_kind_name,
+            string third_kind_id, string third_kind_name,
+            string major_kind_id, string major_kind_name,
+            string major_id, string major_name,
+            DateTime? startDate, DateTime? endDate,
+            int pageNum, int pageSize)
+        {
+            // 验证：至少选择一个一级机构
+            if (string.IsNullOrEmpty(first_kind_id) && string.IsNullOrEmpty(first_kind_name))
+            {
+                throw new Exception("请至少选择一个一级机构");
+            }
+
+            var result = majorChangeRepository.Query(
+                first_kind_id, first_kind_name,
+                second_kind_id, second_kind_name,
+                third_kind_id, third_kind_name,
+                major_kind_id, major_kind_name,
+                major_id, major_name,
+                startDate, endDate,
+                pageNum, pageSize);
+
+            return new FenYe<MajorChangeSelectDto>
+            {
+                Total = result.Total,
+                Data = mapper.Map<List<MajorChangeSelectDto>>(result.Data)
+            };
+        }
+
+        public MajorChangeSelectDto GetById(int id)
+        {
+            var entity = majorChangeRepository.GetById(id);
+            return mapper.Map<MajorChangeSelectDto>(entity);
+        }
+    }
+}

@@ -1,0 +1,13 @@
+﻿using Domain.Entity;
+using SqlSugar;
+
+namespace Domain.Repository
+{
+    public interface IEngageresumeRepository
+    {
+        int Add(EngageResume resume);
+        int Update(EngageResume resume);
+        FenYe<EngageResume> Select(int page = 1, int size = 1);
+        int AddResume(EngageResume resultDto);
+    }
+}

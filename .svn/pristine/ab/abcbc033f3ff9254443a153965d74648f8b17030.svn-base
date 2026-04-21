@@ -1,0 +1,13 @@
+{
+  "Logging": {
+    "LogLevel": {
+      "Default": "Information",
+      "Microsoft.AspNetCore": "Warning"
+    }
+  },
+  "AllowedHosts": "*",
+  "SqlServer": {
+    "Connection": "Data Source=.;Initial Catalog=HR_DB;Integrated Security=True;Encrypt=False;Trust Server Certificate=True"
+  }
+}
+  

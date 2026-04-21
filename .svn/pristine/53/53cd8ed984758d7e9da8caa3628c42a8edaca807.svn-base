@@ -1,0 +1,11 @@
+﻿using Domain.Entity;
+
+namespace Domain.Repository
+{
+    public interface IMajorChangeRepository
+    {
+        int Add(MajorChange majorChange);
+        FenYe<MajorChange> SelectAll(int PageSize, int PageNum, short check_status);
+        int Update(MajorChange updateDto);
+    }
+}

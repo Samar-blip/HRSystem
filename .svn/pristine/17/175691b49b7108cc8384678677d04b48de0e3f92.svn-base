@@ -1,0 +1,211 @@
+﻿using Domain.Entity;
+using Domain.Repository;
+using SqlCore;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace EFCore.Repositorys
+{
+    public class HumanFileResitory : IHumanFileResitory
+    {
+        public readonly SqlSugarUsersContext _context;
+        public HumanFileResitory(SqlSugarUsersContext context)
+        {
+            this._context = context;
+        }
+        public int Add(HumanFile addDto)
+        {
+            try
+            {
+                // 开启事务
+                _context.sqlSugarClient.Ado.BeginTran();
+
+                // 1. 检查身份证是否已存在
+                var exists = _context.sqlSugarClient.Queryable<HumanFile>()
+                    .Any(h => h.Human_id_card == addDto.Human_id_card && h.Human_file_status == true);
+
+                if (exists)
+                {
+                    _context.sqlSugarClient.Ado.RollbackTran();
+                    return 0; // 返回0表示已存在
+                }
+
+                // 2. 生成档案编号
+                addDto.Human_id = GenerateHumanId();
+
+                // 3. 设置初始值
+                addDto.Regist_time = DateTime.Now;
+                addDto.Check_status = 0; // 待复核
+                addDto.Human_file_status = true; // 有效
+                addDto.Major_change_amount = 0;
+                addDto.Bonus_amount = 0;
+                addDto.Training_amount = 0;
+                addDto.File_chang_amount = 0;
+
+                // 4. 插入数据
+                var result = _context.sqlSugarClient.Insertable(addDto)
+                    .ExecuteCommand();
+
+                // 5. 提交事务
+                _context.sqlSugarClient.Ado.CommitTran();
+
+                return result;
+            }
+            catch (Exception)
+            {
+                _context.sqlSugarClient.Ado.RollbackTran();
+                throw;
+            }
+        }
+
+        public int Check(short id, short status, string checker, string checkComment = "")
+        {
+            throw new NotImplementedException();
+        }
+
+        public int Delete(short id, string deleter)
+        {
+            throw new NotImplementedException();
+        }
+
+        public int DeletePermanently(short id)
+        {
+            throw new NotImplementedException();
+        }
+
+        public HumanFile GetById(short id)
+        {
+            return _context.sqlSugarClient.Queryable<HumanFile>()
+                 .First(h => h.Huf_id == id);
+        }
+
+        public int Recover(short id, string recoverer)
+        {
+            throw new NotImplementedException();
+        }
+        public HumanFile GetByIdCard(string idCard)
+        {
+            return _context.sqlSugarClient.Queryable<HumanFile>()
+                .First(h => h.Human_id_card == idCard && h.Human_file_status == true);
+        }
+        public FenYe<HumanFile> Select(int page, int size, string keyword = "", short? checkStatus = null, bool? fileStatus = true)
+        {
+            int totalCount = 0;
+
+            var query = _context.sqlSugarClient.Queryable<HumanFile>()
+                .Where(h => h.Human_file_status == fileStatus);
+
+            // 按关键词搜索
+            if (!string.IsNullOrWhiteSpace(keyword))
+            {
+                query = query.Where(h => h.Human_id.Contains(keyword)
+                                      || h.Human_name.Contains(keyword)
+                                      || h.Human_id_card.Contains(keyword));
+            }
+
+            // 按复核状态筛选
+            if (checkStatus.HasValue)
+            {
+                query = query.Where(h => h.Check_status == checkStatus.Value);
+            }
+
+            // 分页查询
+            var list = query.OrderBy(h => h.Human_id)
+                .ToPageList(page, size, ref totalCount);
+
+            return new FenYe<HumanFile>
+            {
+                Data = list,
+                Total = totalCount
+            };
+        }
+
+        public int Update(HumanFile updateDto)
+        {
+            try
+            {
+                // 开启事务
+                _context.sqlSugarClient.Ado.BeginTran();
+
+                // 1. 获取原档案信息
+                var oldFile = GetById(updateDto.Huf_id);
+                if (oldFile == null)
+                {
+                    _context.sqlSugarClient.Ado.RollbackTran();
+                    return 0;
+                }
+
+                // 2. 检查身份证是否被其他人使用
+                if (oldFile.Human_id_card != updateDto.Human_id_card)
+                {
+                    var exists = _context.sqlSugarClient.Queryable<HumanFile>()
+                        .Any(h => h.Human_id_card == updateDto.Human_id_card
+                               && h.Human_file_status == true
+                               && h.Huf_id != updateDto.Huf_id);
+
+                    if (exists)
+                    {
+                        _context.sqlSugarClient.Ado.RollbackTran();
+                        return -1; // 返回-1表示身份证已被使用
+                    }
+                }
+
+                // 3. 更新变更次数
+                updateDto.File_chang_amount = (short)((oldFile.File_chang_amount ?? 0) + 1);
+                updateDto.Change_time = DateTime.Now;
+                updateDto.Lastly_change_time = DateTime.Now;
+
+                // 4. 保留原有关键信息
+                updateDto.Human_id = oldFile.Human_id;
+                updateDto.Regist_time = oldFile.Regist_time;
+                updateDto.Register = oldFile.Register;
+                updateDto.Check_status = oldFile.Check_status;
+                updateDto.Checker = oldFile.Checker;
+                updateDto.Check_time = oldFile.Check_time;
+
+                // 5. 更新数据
+                var result = _context.sqlSugarClient.Updateable(updateDto)
+                    .IgnoreColumns(it => new { it.Human_id, it.Regist_time, it.Register, it.Check_status, it.Checker, it.Check_time })
+                    .ExecuteCommand();
+
+                // 6. 提交事务
+                _context.sqlSugarClient.Ado.CommitTran();
+
+                return result;
+            }
+            catch (Exception)
+            {
+                _context.sqlSugarClient.Ado.RollbackTran();
+                throw;
+            }
+        }
+
+        public string GenerateHumanId()
+        {
+            throw new NotImplementedException();
+        }
+
+        public int SoftDelete(short id, string deleter)
+        {
+            throw new NotImplementedException();
+        }
+
+        public FenYe<HumanFile> GetDeletedList(int page, int size, string keyword = "")
+        {
+            throw new NotImplementedException();
+        }
+
+        public int Check(short id, short status, string checker)
+        {
+            throw new NotImplementedException();
+        }
+
+        public string GetMaxHumanId()
+        {
+            throw new NotImplementedException();
+        }
+    }
+}

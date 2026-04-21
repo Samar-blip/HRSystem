@@ -1,0 +1,77 @@
+﻿using AutoMapper;
+using Domain.Entity;
+using Domain.Repository;
+using MathNet.Numerics.Distributions;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace Application.EngageresumeService
+{
+    public class EngageresumeService : IEngageresumeService
+    {
+        private readonly IEngageresumeRepository _resumeRepository;
+        private readonly IMapper _mapper;
+
+        public EngageresumeService(IEngageresumeRepository resumeRepository, IMapper mapper)
+        {
+            _resumeRepository = resumeRepository;
+            _mapper = mapper;
+        }
+
+        /// <summary>
+        /// 添加职位申请
+        /// </summary>
+        public int Add(EngageresumeAddDto applyDto)
+        {
+            var resume = _mapper.Map<EngageResume>(applyDto);
+            resume.Regist_time = DateTime.Now;
+            resume.Check_status = 0; // 待审核
+            resume.Interview_status = 0; // 未面试
+
+            return _resumeRepository.Add(resume);
+        }
+        public int AddAsync(EngageResumeResultDto resultDto)
+        {
+            var resume = _mapper.Map<EngageResume>(resultDto);
+            resume.Regist_time = DateTime.Now;
+            resume.Check_status = 0;
+            resume.Interview_status = 0;
+
+            var result = _resumeRepository.AddAsync(resume);
+
+            if (result == 0)
+            {
+                throw new Exception("该身份证号已提交过简历，不能重复提交");
+            }
+
+            return result;
+        }
+
+      
+
+        /// <summary>
+        /// 查询职位申请列表
+        /// </summary>
+        public FenYe<EngageresumeSelectDto> Select(int page=1,int size = 3)
+        {
+            FenYe<EngageResume> pagedStudents = _resumeRepository.Select(page, size);
+            List<EngageresumeSelectDto> studentDtos = _mapper.Map<List<EngageresumeSelectDto>>(pagedStudents.Data);
+            return new FenYe<EngageresumeSelectDto>
+            {
+                Data = studentDtos,
+                Total = pagedStudents.Total
+            };
+        }
+        public EngageresumeSelectDto GetById(short id)
+        {
+            throw new NotImplementedException();
+        }
+        public int UpdateCheckStatus(short id, short status, string checker)
+        {
+            throw new NotImplementedException();
+        }
+    }
+}

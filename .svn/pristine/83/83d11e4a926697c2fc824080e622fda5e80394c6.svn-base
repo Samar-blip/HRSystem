@@ -1,0 +1,29 @@
+﻿using AutoMapper;
+using Domain.Entity;
+using Domain.Repository;
+
+namespace Application.EngagemajorreleaseService
+{
+    public class EngagemajorreleaseService : IEngagemajorreleaseService
+    {
+        private readonly Iengage_major_releaseRepository _repository;
+        private readonly IMapper mapper;
+
+        // 构造函数注入
+        public EngagemajorreleaseService(Iengage_major_releaseRepository _repository, IMapper mapper)
+        {
+            this._repository = _repository;
+            this.mapper = mapper;
+        }
+
+        public int Add(EngagemajorreleaseAddDto majorRelease)
+        {
+            return _repository.Add(mapper.Map<EngageMajorRelease>(majorRelease));
+        }
+
+        public List<EngageMajorRelease> bind(EngagemajorreleaseSelectDto majorRelease)  // 改为返回 List
+        {
+            return _repository.bind(mapper.Map<EngageMajorRelease>(majorRelease));
+        }
+    }
+}

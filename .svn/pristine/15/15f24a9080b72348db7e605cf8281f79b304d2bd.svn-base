@@ -1,0 +1,91 @@
+﻿using Application.SalaryStandardService;
+using Domain.Entity;
+using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Mvc;
+
+namespace WebApplication1.Controllers
+{
+    [ApiController]
+    [Route("[controller]/[action]")]
+    public class SalaryStandardController : ControllerBase
+    {
+        private readonly ISalaryStandardService _service;
+
+        public SalaryStandardController(ISalaryStandardService service)
+        {
+            _service = service;
+        }
+
+        /// <summary>
+        /// 获取下拉框列表
+        /// </summary>
+        [HttpPost]
+        public List<SalaryStandardSelectDto> GetSelectList()
+        {
+            return _service.GetSelectList();
+        }
+
+        /// <summary>
+        /// 分页查询
+        /// </summary>
+        [HttpPost]
+        public FenYe<SalaryStandardDto> Select(int page, int size, string keyword = "", short? checkStatus = null)
+        {
+            return _service.Select(page, size, keyword, checkStatus);
+        }
+
+        /// <summary>
+        /// 根据ID查询
+        /// </summary>
+        [HttpPost]
+        public SalaryStandardDto GetById(short id)
+        {
+            return _service.GetById(id);
+        }
+
+        /// <summary>
+        /// 生成新编号
+        /// </summary>
+        [HttpPost]
+        public string GenerateId()
+        {
+            return _service.GenerateStandardId();
+        }
+
+        /// <summary>
+        /// 添加
+        /// </summary>
+        [HttpPut]
+        public int Add(SalaryStandardAddDto dto)
+        {
+            return _service.Add(dto);
+        }
+
+        /// <summary>
+        /// 修改
+        /// </summary>
+        [HttpPut]
+        public int Update(SalaryStandardUpdateDto dto)
+        {
+            return _service.Update(dto);
+        }
+
+        /// <summary>
+        /// 删除
+        /// </summary>
+        [HttpDelete]
+        public int Delete(short id)
+        {
+            return _service.Delete(id);
+        }
+
+        /// <summary>
+        /// 复核
+        /// </summary>
+        [HttpPost]
+        public int Check(short id, short status, string checker, string checkComment = "")
+        {
+            return _service.Check(id, status, checker, checkComment);
+        }
+    }
+}

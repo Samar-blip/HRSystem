@@ -1,0 +1,11 @@
+﻿using Domain.Entity;
+
+namespace Application.MajorChangeService
+{
+    public interface IMajorChangeServices
+    {
+        int Add(MajorChangeAddDto addDto);
+        FenYe<MajorChangeSelectDto> SelectAll(int PageSize, int PageNum);
+        int Update(MajorChangeUpdateDto updateDto);
+    }
+}

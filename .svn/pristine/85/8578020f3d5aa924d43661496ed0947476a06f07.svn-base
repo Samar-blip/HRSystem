@@ -1,0 +1,96 @@
+﻿using Domain.Entity;
+using Domain.Repository;
+using SqlCore;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace EFCore.Repositorys
+{
+    public class ConfigFileThirdKindRepositorys : IConfigFilethirdKindRepository
+    {
+        private readonly SqlSugarUsersContext _context;
+
+        public ConfigFileThirdKindRepositorys(SqlSugarUsersContext sqlSugarUsersContext)
+        {
+            this._context = sqlSugarUsersContext;
+        }
+
+        public List<ConfigFileThirdKind> SelectIII(string firstId, string secondId)
+        {
+            return _context.sqlSugarClient.Queryable<ConfigFileThirdKind>()
+                .Where(s => s.First_kind_id == firstId
+                    && s.Second_kind_id == secondId
+                    && s.Second_kind_id != null
+                    && s.Second_kind_name != null)
+                .ToList();
+        }
+       
+        public List<ConfigFileThirdKind> GetAll()
+        {
+            return _context.sqlSugarClient.Queryable<ConfigFileThirdKind>()
+                .ToList();
+        }
+
+        public ConfigFileThirdKind GetById(short ftk_id)
+        {
+            return _context.sqlSugarClient.Queryable<ConfigFileThirdKind>()
+                .First(t => t.Ftk_id == ftk_id);
+        }
+
+
+        public int Add(ConfigFileThirdKind entity)
+        {
+            return _context.sqlSugarClient.Insertable(entity).ExecuteCommand();
+        }
+
+        public int Update(ConfigFileThirdKind entity)
+        {
+            return _context.sqlSugarClient.Updateable(entity).ExecuteCommand();
+        }
+
+
+        public int Delete(short ftk_id)
+        {
+            return _context.sqlSugarClient.Deleteable<ConfigFileThirdKind>()
+                .Where(t => t.Ftk_id == ftk_id)
+                .ExecuteCommand();
+        }
+
+        public bool IsIdExists(string thirdKindId, short? excludeId = null)
+        {
+            var query = _context.sqlSugarClient.Queryable<ConfigFileThirdKind>()
+                .Where(t => t.Third_kind_id == thirdKindId);
+
+            if (excludeId.HasValue)
+            {
+                query = query.Where(t => t.Ftk_id != excludeId.Value);
+            }
+
+            return query.Any();
+        }
+
+
+        public bool IsNameExists(string thirdKindName, short? excludeId = null)
+        {
+            var query = _context.sqlSugarClient.Queryable<ConfigFileThirdKind>()
+                .Where(t => t.Third_kind_name == thirdKindName);
+
+            if (excludeId.HasValue)
+            {
+                query = query.Where(t => t.Ftk_id != excludeId.Value);
+            }
+
+            return query.Any();
+        }
+
+
+        public string GetMaxThirdKindId()
+        {
+            return _context.sqlSugarClient.Queryable<ConfigFileThirdKind>()
+                .Max(t => t.Third_kind_id);
+        }
+    }
+}

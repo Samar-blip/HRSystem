@@ -1,0 +1,27 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace Application.EngageresumeService
+{
+    public class EngageresumeSelectDto
+    {
+        public short Res_id { get; set; }                       // 简历ID
+        public string Human_name { get; set; }
+        public string Engage_type { get; set; }
+        public string Human_sex { get; set; }
+        public string Human_major_kind_name { get; set; }
+        public string Human_major_name { get; set; }
+        public short? Human_age { get; set; }
+        public string Human_educated_degree { get; set; }
+        public string Human_telephone { get; set; }
+        public string Human_mobilephone { get; set; }
+        public string Human_email { get; set; }
+        public DateTime? Regist_time { get; set; }
+        public short? Check_status { get; set; }                 // 审核状态 0:待审核 1:通过 2:不通过
+        public short? Interview_status { get; set; }             // 面试状态
+    }
+
+}

@@ -1,0 +1,6 @@
+﻿namespace Application.ConfigFileFirstKindService
+{
+    public class ConfigFileFirstKindSelectDto
+    {
+    }
+}

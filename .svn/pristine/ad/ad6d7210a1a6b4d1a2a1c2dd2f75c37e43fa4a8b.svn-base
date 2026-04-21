@@ -1,0 +1,26 @@
+﻿using AutoMapper;
+using Domain.Entity;
+using Domain.Repository;
+
+namespace Application.ConfigFileFirstKindService
+{
+    public class ConfigFileFirstKindService : IConfigFileFirstKindService
+    {
+        private readonly IConfig_file_first_kindResitory kindService;
+        private readonly IMapper mapper;
+        public ConfigFileFirstKindService(IConfig_file_first_kindResitory kindService, IMapper mapper)
+        {
+            this.kindService = kindService;
+            this.mapper = mapper;
+        }
+        /// <summary>
+        /// 下拉框查询
+        /// </summary>
+        /// <returns></returns>
+        public List<ConfigFileFirstKindSelectDto> select()
+        {
+            List<ConfigFileFirstKind> configFileFirstKinds=kindService.select();
+            return mapper.Map<List<ConfigFileFirstKindSelectDto>>(configFileFirstKinds);
+        }
+    }
+}

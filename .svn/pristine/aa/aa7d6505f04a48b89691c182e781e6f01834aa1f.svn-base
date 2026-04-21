@@ -1,0 +1,10 @@
+﻿using Domain.Entity;
+
+namespace Domain.Repository
+{
+    public interface UsersRepository
+    {
+        Users Login(Users users);
+
+    }
+}

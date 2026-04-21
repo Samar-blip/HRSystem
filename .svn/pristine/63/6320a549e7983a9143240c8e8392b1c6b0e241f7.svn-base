@@ -1,0 +1,20 @@
+﻿using AutoMapper;
+using Domain.Entity;
+
+namespace Application.ConfigFileFirstKindService
+{
+    public class ConfigFileFirstKindService : IConfigFileFirstKindService
+    {
+        private readonly IConfigFileFirstKindService kindService;
+        private readonly IMapper mapper;
+        public ConfigFileFirstKindService(IConfigFileFirstKindService kindService, IMapper mapper)
+        {
+            this.kindService = kindService;
+            this.mapper = mapper;
+        }
+        public List<ConfigFileFirstKind> select(ConfigFileFirstKindSelectDto kindSelectDto)
+        {
+            throw new NotImplementedException();
+        }
+    }
+}

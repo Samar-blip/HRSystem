@@ -1,0 +1,21 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using Application.SalaryStandardService;
+using AutoMapper;
+using Domain.Entity;
+namespace Application.Profiles
+{
+    public class SalaryStandardProfile:Profile
+    {
+        public SalaryStandardProfile()
+        {
+            CreateMap<SalaryStandard, SalaryStandardDto>().ReverseMap();
+            CreateMap<SalaryStandard, SalaryStandardAddDto>().ReverseMap();
+            CreateMap<SalaryStandard, SalaryStandardUpdateDto>().ReverseMap();
+            CreateMap<SalaryStandard, SalaryStandardSelectDto>().ReverseMap();
+        }
+    }
+}

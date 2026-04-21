@@ -1,0 +1,89 @@
+﻿using Domain.Entity;
+using Domain.Repository;
+using MathNet.Numerics.Distributions;
+using SqlCore;
+using SqlSugar;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace EFCore.Repositorys
+{
+    public class EngageResumeRepositorys : IEngageresumeRepository
+    {
+        private readonly SqlSugarUsersContext _context;
+
+        public EngageResumeRepositorys(SqlSugarUsersContext context)
+        {
+            _context = context;
+        }
+
+        public int Add(EngageResume resume)
+        {
+            return _context.sqlSugarClient.Insertable(resume)
+                .ExecuteCommand();
+        }
+
+       
+
+        public int Update(EngageResume resume)
+        {
+            return _context.sqlSugarClient.Updateable(resume)
+                .ExecuteCommand();
+        }
+
+       public  FenYe<EngageResume> Select(int page=1, int size=3)
+        {
+            int totalCount = 0;
+            List<EngageResume> pag = _context.sqlSugarClient.Queryable<EngageResume>().ToPageList(page, size, ref totalCount);
+
+            return new FenYe<EngageResume>
+            {
+                Data = pag,
+                Total = totalCount
+            };
+        }
+        public EngageResume GetById(short id)
+        {
+            return _context.sqlSugarClient.Queryable<EngageResume>()
+                .First(r => r.Res_id == id);
+        }
+
+        
+
+        public int AddAsync(EngageResume resultDto)
+        {
+            try
+            {
+                // 开启事务
+                _context.sqlSugarClient.Ado.BeginTran();
+
+                // 1. 检查身份证是否存在
+                var exists = _context.sqlSugarClient.Queryable<EngageResume>()
+                    .Any(r => r.Human_idcard == resultDto.Human_idcard);
+
+                if (exists)
+                {
+                    _context.sqlSugarClient.Ado.RollbackTran();
+                    return 0; // 返回0表示已存在
+                }
+
+                // 2. 添加简历
+                var result = _context.sqlSugarClient.Insertable(resultDto)
+                    .ExecuteCommand();
+
+                // 3. 提交事务
+                _context.sqlSugarClient.Ado.CommitTran();
+
+                return result;
+            }
+            catch (Exception)
+            {
+                _context.sqlSugarClient.Ado.RollbackTran();
+                throw;
+            }
+        }
+    }
+}

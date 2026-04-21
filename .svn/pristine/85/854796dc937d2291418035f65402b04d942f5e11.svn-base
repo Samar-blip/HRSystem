@@ -1,0 +1,9 @@
+﻿using Domain.Entity;
+
+namespace Domain.Repository
+{
+    public interface IConfig_file_first_kindResitory
+    {
+        List<ConfigFileFirstKind> select();
+    }
+}

@@ -1,0 +1,9 @@
+﻿using Domain.Entity;
+
+namespace Application.ConfigFileFirstKindService
+{
+    public interface IConfigFileFirstKindService
+    {
+        List<ConfigFileFirstKind> select(ConfigFileFirstKindSelectDto kindSelectDto);
+    }
+}

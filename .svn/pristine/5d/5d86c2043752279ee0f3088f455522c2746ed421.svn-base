@@ -1,0 +1,14 @@
+﻿using Domain.Entity;
+
+namespace Domain.Repository
+{
+    public interface IEngageresumeRepository
+    {
+        int Add(EngageResume resume);
+        int UpdateCheckStatus(EngageResume engageResume);
+        FenYe<EngageResume> Select(EngageResume selectConditionDto, int page = 1, int size = 1);
+        int AddResume(EngageResume resultDto);
+        List<EngageResume> SelectId(short Res_id);
+        int UpdateResume(short Res_id, EngageResume engageResume);
+    }
+}

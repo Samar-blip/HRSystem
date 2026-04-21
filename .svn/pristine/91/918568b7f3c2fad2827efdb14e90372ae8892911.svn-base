@@ -1,0 +1,57 @@
+﻿using Application.EngageresumeService;
+using Domain.Entity;
+using Microsoft.AspNetCore.Mvc;
+
+namespace WebApplication1.Controllers
+{
+    [ApiController]
+    [Route("[controller]/[action]")]
+    public class EngageResumeController : ControllerBase
+    {
+        public readonly IEngageresumeService engageresumeService;
+        public EngageResumeController(IEngageresumeService engageresumeService)
+        {
+            this.engageresumeService = engageresumeService;
+        }
+        /// <summary>
+        /// 添加职位申请
+        /// </summary>
+        /// <param name="applyDto"></param>
+        /// <returns></returns>
+        [HttpPut]
+        public int Add(EngageresumeAddDto applyDto)
+        {
+            return engageresumeService.Add(applyDto);
+        }
+        
+
+        /// <summary>
+        /// 查询职位申请列表
+        /// </summary>
+        [HttpPost]
+       public FenYe<EngageresumeSelectDto> Select(int page=1,int size=3)
+        {
+            return engageresumeService.Select(page,size);
+        }
+
+
+        /// <summary>
+        /// 更新审核状态
+        /// </summary>
+        [HttpPut]
+       public int UpdateCheckStatus(short id, short status, string checker)
+        {
+            return engageresumeService.UpdateCheckStatus(id, status, checker);
+        }
+        /// <summary>
+        /// 添加简历
+        /// </summary>
+        /// <param name="resultDto"></param>
+        /// <returns></returns>
+        [HttpPut]
+        public int AddResume([FromBody]EngageResumeResultDto resultDto)
+        {
+            return engageresumeService.AddResume(resultDto);
+        }
+    }
+}

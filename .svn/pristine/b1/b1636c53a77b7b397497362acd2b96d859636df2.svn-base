@@ -1,0 +1,31 @@
+﻿using Domain.Entity;
+using Domain.Repository;
+using SqlCore;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace EFCore.Repositorys
+{
+    public class ConfigFileSecondKindRepositorys : IConfigFileSecondKindRepository
+    {
+        private readonly SqlSugarUsersContext _context;
+
+        public ConfigFileSecondKindRepositorys(SqlSugarUsersContext sqlSugarUsersContext)
+        {
+            this._context = sqlSugarUsersContext;
+        }
+
+        public List<ConfigFileSecondKind> SelectII(string firstId)
+        {
+            return _context.sqlSugarClient.Queryable<ConfigFileSecondKind>()
+                .Where(s => s.First_kind_id == firstId
+                    && s.Second_kind_id != null
+                    && s.Second_kind_name != null)
+                .OrderBy(s => s.Second_kind_id)
+                .ToList();
+        }
+    }
+}

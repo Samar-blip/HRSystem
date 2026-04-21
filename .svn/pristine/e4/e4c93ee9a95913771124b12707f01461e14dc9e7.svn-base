@@ -1,0 +1,28 @@
+﻿using Application.ConfigMajorService;
+using Microsoft.AspNetCore.Mvc;
+
+namespace WebApplication1.Controllers
+{
+    [ApiController]
+    [Route("[controller]/[action]")]
+    public class ConfigMajorController : ControllerBase
+    {
+        private readonly IConfigMajorService _majorService;
+
+        public ConfigMajorController(IConfigMajorService majorService)
+        {
+            _majorService = majorService;
+        }
+
+        /// <summary>
+        /// 职位名称分类
+        /// </summary>
+        /// <param name="majorKindId">职位分类ID</param>
+        /// <returns></returns>
+        [HttpPost]
+        public List<ConfigMajorSelectDto> SelectByMajorKindId(string majorKindId)
+        {
+            return _majorService.SelectByMajorKindId(majorKindId);
+        }
+    }
+}

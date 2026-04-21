@@ -1,0 +1,23 @@
+﻿using AutoMapper;
+using Domain.Entity;
+using Domain.Repository;
+
+namespace Application.UsersService
+{
+    public class UsersService : IUsersService
+    {
+        private readonly IUsersRepository _usersRepository;
+        private readonly IMapper mapper;
+
+        // 构造函数注入
+        public UsersService(IUsersRepository usersRepository,IMapper mapper)
+        {
+            _usersRepository = usersRepository;
+            this.mapper = mapper;
+        }
+        public Users Login(UsersLoginDto users)
+        {
+            return _usersRepository.Login(mapper.Map<Users>(users)); ; 
+        }
+    }
+}

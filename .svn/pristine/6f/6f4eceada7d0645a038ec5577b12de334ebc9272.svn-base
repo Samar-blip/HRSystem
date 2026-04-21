@@ -1,0 +1,21 @@
+﻿using Application.EngagemajorreleaseService;
+using Domain.Entity;
+using Microsoft.AspNetCore.Mvc;
+namespace WebApplication1.Controllers
+{
+    [ApiController]
+    [Route("[controller]/[action]")]
+    public class EngagemajorreleaseControllers : Controller
+    {
+        public readonly IEngagemajorreleaseService service;
+        public EngagemajorreleaseControllers(IEngagemajorreleaseService service)
+        {
+            this.service = service;
+        }
+        [HttpPost]
+        public List<EngageMajorRelease> bind(EngagemajorreleaseSelectDto majorRelease)
+        {
+            return service.bind(majorRelease);
+        }
+    }
+}

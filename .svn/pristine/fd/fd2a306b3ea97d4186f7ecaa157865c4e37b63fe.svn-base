@@ -1,0 +1,25 @@
+﻿using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Mvc;
+using Application.ConfigFileFirstKindService;
+namespace WebApplication1.Controllers
+{
+    [ApiController]
+    [Route("[controller]/[action]")]
+    public class ConfigFileFirstKindController : ControllerBase
+    {
+        public readonly IConfigFileFirstKindService configFileFirstKind;
+        public ConfigFileFirstKindController(IConfigFileFirstKindService configFileFirstKind)
+        {
+            this.configFileFirstKind = configFileFirstKind;
+        }
+        /// <summary>
+        /// I级分类查询
+        /// </summary>
+        /// <returns></returns>
+        [HttpPost]
+        public List<ConfigFileFirstKindSelectDto> select()
+        {
+            return configFileFirstKind.select();
+        }
+    }
+}

@@ -1,0 +1,136 @@
+﻿using AutoMapper;
+using Domain.Entity;
+using Domain.Repository;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace Application.SalaryStandardService
+{
+    public class SalaryStandardService : ISalaryStandardService
+    {
+        private readonly ISalaryStandardRepository _repository;
+        private readonly IMapper _mapper;
+
+        public SalaryStandardService(ISalaryStandardRepository repository, IMapper mapper)
+        {
+            _repository = repository;
+            _mapper = mapper;
+        }
+
+        /// <summary>
+        /// 添加薪酬标准
+        /// </summary>
+        public int Add(SalaryStandardAddDto addDto)
+        {
+            // 生成标准编号
+            var standardId = _repository.GenerateStandardId();
+
+            var entity = _mapper.Map<SalaryStandard>(addDto);
+            entity.Standard_id = standardId;
+            entity.Regist_time = DateTime.Now;
+            entity.Check_status = 0; // 待复核
+            entity.Change_status = 0;
+
+            return _repository.Add(entity);
+        }
+
+        /// <summary>
+        /// 更新薪酬标准
+        /// </summary>
+        public int Update(SalaryStandardUpdateDto updateDto)
+        {
+            var entity = _repository.GetById(updateDto.Ssd_id);
+            if (entity == null) return 0;
+
+            // 只有未复核的才能修改
+            if (entity.Check_status == 1) return 0;
+
+            // 检查编号是否存在（排除自身）
+            if (_repository.IsStandardIdExists(updateDto.Standard_id, updateDto.Ssd_id))
+            {
+                return 0;
+            }
+
+            // 检查名称是否存在（排除自身）
+            if (_repository.IsStandardNameExists(updateDto.Standard_name, updateDto.Ssd_id))
+            {
+                return 0;
+            }
+
+            _mapper.Map(updateDto, entity);
+            entity.Change_time = DateTime.Now;
+            entity.Change_status = 1; // 已变更
+
+            return _repository.Update(entity);
+        }
+
+        /// <summary>
+        /// 删除薪酬标准
+        /// </summary>
+        public int Delete(short ssd_id)
+        {
+            var entity = _repository.GetById(ssd_id);
+            if (entity == null) return 0;
+
+            // 只能删除未复核的记录
+            if (entity.Check_status == 1) return 0;
+
+            return _repository.Delete(ssd_id);
+        }
+
+        /// <summary>
+        /// 根据ID查询
+        /// </summary>
+        public SalaryStandardDto GetById(short ssd_id)
+        {
+            var entity = _repository.GetById(ssd_id);
+            return _mapper.Map<SalaryStandardDto>(entity);
+        }
+
+        /// <summary>
+        /// 分页查询
+        /// </summary>
+        public FenYe<SalaryStandardDto> Select(int page, int size, string keyword = "", short? checkStatus = null)
+        {
+            var list = _repository.GetList(keyword, checkStatus);
+            var total = _repository.GetTotalCount(keyword, checkStatus);
+
+            var pagedList = list.Skip((page - 1) * size).Take(size).ToList();
+            var dtoList = _mapper.Map<List<SalaryStandardDto>>(pagedList);
+
+            return new FenYe<SalaryStandardDto>
+            {
+                Total = total,
+                Data = dtoList
+            };
+        }
+
+        /// <summary>
+        /// 获取下拉框列表
+        /// </summary>
+        public List<SalaryStandardSelectDto> GetSelectList()
+        {
+            var list = _repository.GetSelectList();
+            return _mapper.Map<List<SalaryStandardSelectDto>>(list);
+        }
+
+        /// <summary>
+        /// 复核
+        /// </summary>
+        public int Check(short ssd_id, short status, string checker, string checkComment = "")
+        {
+            return _repository.Check(ssd_id, status, checker, checkComment);
+        }
+
+        /// <summary>
+        /// 生成标准编号
+        /// </summary>
+        public string GenerateStandardId()
+        {
+            return _repository.GenerateStandardId();
+        }
+    }
+}

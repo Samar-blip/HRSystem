@@ -1,0 +1,192 @@
+﻿using Domain.Entity;
+using Domain.Repository;
+using SqlCore;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace EFCore.Repositorys
+{
+    public class SalaryStandardRepository : ISalaryStandardRepository
+    {
+        private readonly SqlSugarUsersContext _context;
+
+        public SalaryStandardRepository(SqlSugarUsersContext context)
+        {
+            _context = context;
+        }
+
+        /// <summary>
+        /// 添加
+        /// </summary>
+        public int Add(SalaryStandard entity)
+        {
+            return _context.sqlSugarClient.Insertable(entity).ExecuteCommand();
+        }
+
+        /// <summary>
+        /// 更新
+        /// </summary>
+        public int Update(SalaryStandard entity)
+        {
+            return _context.sqlSugarClient.Updateable(entity).ExecuteCommand();
+        }
+
+        /// <summary>
+        /// 删除
+        /// </summary>
+        public int Delete(short ssd_id)
+        {
+            return _context.sqlSugarClient.Deleteable<SalaryStandard>()
+                .Where(x => x.Ssd_id == ssd_id)
+                .ExecuteCommand();
+        }
+
+        /// <summary>
+        /// 根据ID查询
+        /// </summary>
+        public SalaryStandard GetById(short ssd_id)
+        {
+            return _context.sqlSugarClient.Queryable<SalaryStandard>()
+                .First(x => x.Ssd_id == ssd_id);
+        }
+
+        /// <summary>
+        /// 根据标准编号查询
+        /// </summary>
+        public SalaryStandard GetByStandardId(string standardId)
+        {
+            return _context.sqlSugarClient.Queryable<SalaryStandard>()
+                .First(x => x.Standard_id == standardId);
+        }
+
+        /// <summary>
+        /// 获取列表（分页用）
+        /// </summary>
+        public List<SalaryStandard> GetList(string keyword = "", short? checkStatus = null)
+        {
+            var query = _context.sqlSugarClient.Queryable<SalaryStandard>();
+
+            if (!string.IsNullOrEmpty(keyword))
+            {
+                query = query.Where(x =>
+                    x.Standard_id.Contains(keyword) ||
+                    x.Standard_name.Contains(keyword) ||
+                    x.Designer.Contains(keyword));
+            }
+
+            if (checkStatus.HasValue)
+            {
+                query = query.Where(x => x.Check_status == checkStatus.Value);
+            }
+
+            return query.OrderByDescending(x => x.Regist_time).ToList();
+        }
+
+        /// <summary>
+        /// 获取总数
+        /// </summary>
+        public int GetTotalCount(string keyword = "", short? checkStatus = null)
+        {
+            var query = _context.sqlSugarClient.Queryable<SalaryStandard>();
+
+            if (!string.IsNullOrEmpty(keyword))
+            {
+                query = query.Where(x =>
+                    x.Standard_id.Contains(keyword) ||
+                    x.Standard_name.Contains(keyword) ||
+                    x.Designer.Contains(keyword));
+            }
+
+            if (checkStatus.HasValue)
+            {
+                query = query.Where(x => x.Check_status == checkStatus.Value);
+            }
+
+            return query.Count();
+        }
+
+        /// <summary>
+        /// 获取下拉框列表
+        /// </summary>
+        public List<SalaryStandard> GetSelectList()
+        {
+            return _context.sqlSugarClient.Queryable<SalaryStandard>()
+                .Where(x => x.Check_status == 1) // 只显示已审核的
+                .OrderBy(x => x.Standard_id)
+                .ToList();
+        }
+
+        /// <summary>
+        /// 复核
+        /// </summary>
+        public int Check(short ssd_id, short status, string checker, string checkComment = "")
+        {
+            var entity = GetById(ssd_id);
+            if (entity == null) return 0;
+
+            entity.Check_status = status;
+            entity.Checker = checker;
+            entity.Check_time = DateTime.Now;
+            entity.Check_comment = checkComment;
+
+            return _context.sqlSugarClient.Updateable(entity)
+                .UpdateColumns(x => new { x.Check_status, x.Checker, x.Check_time, x.Check_comment })
+                .ExecuteCommand();
+        }
+
+        /// <summary>
+        /// 生成薪酬标准编号
+        /// </summary>
+        public string GenerateStandardId()
+        {
+            // 格式：年月 + 4位流水号，如：2025030001
+            var yearMonth = DateTime.Now.ToString("yyyyMM");
+            var maxId = _context.sqlSugarClient.Queryable<SalaryStandard>()
+                .Where(x => x.Standard_id.StartsWith(yearMonth))
+                .Max(x => x.Standard_id);
+
+            if (string.IsNullOrEmpty(maxId))
+            {
+                return yearMonth + "0001";
+            }
+
+            var serial = int.Parse(maxId.Substring(6)) + 1;
+            return yearMonth + serial.ToString().PadLeft(4, '0');
+        }
+
+        /// <summary>
+        /// 检查标准编号是否存在
+        /// </summary>
+        public bool IsStandardIdExists(string standardId, short? excludeId = null)
+        {
+            var query = _context.sqlSugarClient.Queryable<SalaryStandard>()
+                .Where(x => x.Standard_id == standardId);
+
+            if (excludeId.HasValue)
+            {
+                query = query.Where(x => x.Ssd_id != excludeId.Value);
+            }
+
+            return query.Any();
+        }
+
+        /// <summary>
+        /// 检查标准名称是否存在
+        /// </summary>
+        public bool IsStandardNameExists(string standardName, short? excludeId = null)
+        {
+            var query = _context.sqlSugarClient.Queryable<SalaryStandard>()
+                .Where(x => x.Standard_name == standardName);
+
+            if (excludeId.HasValue)
+            {
+                query = query.Where(x => x.Ssd_id != excludeId.Value);
+            }
+
+            return query.Any();
+        }
+    }
+}

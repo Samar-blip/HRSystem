@@ -1,0 +1,28 @@
+﻿using Application.UsersService;
+using Domain.Entity;
+using Domain.Repository;
+using Microsoft.AspNetCore.Mvc;
+
+namespace WebApplication1.Controllers
+{
+    [ApiController]
+    [Route("[controller]/[action]")]
+    public class UsersControllers : Controller
+    {
+       public readonly IUsersService usersService;
+        public UsersControllers(IUsersService usersRepository)
+        {
+            this.usersService = usersRepository;
+        }
+        /// <summary>
+        /// 登录
+        /// </summary>
+        /// <param name="users"></param>
+        /// <returns></returns>
+        [HttpPost]
+        public UsersLoginDto Login(UsersLoginDto users)
+        {
+            return usersService.Login(users);
+        }
+    }
+}

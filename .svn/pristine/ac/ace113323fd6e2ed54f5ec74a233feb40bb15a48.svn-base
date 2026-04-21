@@ -1,0 +1,28 @@
+﻿using AutoMapper;
+using Domain.Entity;
+using Domain.Repository;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace Application.ConfigFileThirdKindService
+{
+    public class ConfigFileThirdKindService : IConfigFileThirdKindService
+    {
+        private readonly IConfigFilethirdKindRepository _thirdKindRepo;
+        private readonly IMapper _mapper;
+
+        public ConfigFileThirdKindService(IConfigFilethirdKindRepository thirdKindRepo, IMapper mapper)
+        {
+            _thirdKindRepo = thirdKindRepo;
+            _mapper = mapper;
+        }
+        public List<ConfigFileThirdKindSelectDto> SelectThirdKind(string firstId, string secondId)
+        {
+            List<ConfigFileThirdKind> thirdKind= _thirdKindRepo.SelectIII(firstId, secondId);
+            return _mapper.Map<List<ConfigFileThirdKindSelectDto>>(thirdKind);
+        }
+    }
+}

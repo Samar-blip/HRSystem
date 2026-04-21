@@ -1,0 +1,39 @@
+﻿using Domain.Entity;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace Domain.Repository
+{
+    public interface IConfigFilethirdKindRepository
+    {
+        
+        List<ConfigFileThirdKind> SelectIII(string firstId, string secondId);
+
+        
+        List<ConfigFileThirdKind> GetAll();
+
+        
+        ConfigFileThirdKind GetById(short ftk_id);
+
+       
+        int Add(ConfigFileThirdKind entity);
+
+        
+        int Update(ConfigFileThirdKind entity);
+
+        
+        int Delete(short ftk_id);
+
+        
+        bool IsIdExists(string thirdKindId, short? excludeId = null);
+
+      
+        bool IsNameExists(string thirdKindName, short? excludeId = null);
+
+        
+        string GetMaxThirdKindId();
+    }
+}

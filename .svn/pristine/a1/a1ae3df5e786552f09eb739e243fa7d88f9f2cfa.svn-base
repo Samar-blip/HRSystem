@@ -1,0 +1,27 @@
+﻿using Domain.Entity;
+using Domain.Repository;
+using SqlCore;
+
+namespace EFCore.Repositorys
+{
+    public class EngagemajorreleaseRepositorys : Iengage_major_releaseRepository
+    {
+        private readonly SqlSugarUsersContext _context;
+
+        public EngagemajorreleaseRepositorys(SqlSugarUsersContext context)
+        {
+            _context = context;
+        }
+
+        public int Add(EngageMajorRelease majorRelease)
+        {
+            return _context.sqlSugarClient.Insertable(majorRelease)
+      .ExecuteCommand();
+        }
+
+        public List<EngageMajorRelease> bind(EngageMajorRelease majorRelease)
+        {
+            return _context.sqlSugarClient.Queryable<EngageMajorRelease>().ToList();
+        }
+    }
+}

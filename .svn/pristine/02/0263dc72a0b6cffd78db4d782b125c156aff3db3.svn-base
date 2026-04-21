@@ -1,0 +1,20 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using Application.HumanFileService;
+using AutoMapper;
+using Domain.Entity;
+namespace Application.Profiles
+{
+    public class HumanFileProfiles:Profile
+    {
+        public HumanFileProfiles()
+        {
+            CreateMap<HumanFile, HumanFileAddDto>().ReverseMap();
+            CreateMap<HumanFile, HumanFileSelectDto>().ReverseMap();
+            CreateMap<HumanFile, HumanFileUpdateDto>().ReverseMap();
+        }
+    }
+}

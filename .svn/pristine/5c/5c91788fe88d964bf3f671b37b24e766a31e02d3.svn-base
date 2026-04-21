@@ -1,0 +1,29 @@
+﻿using Application.ConfigFileThirdKindService;
+using AutoMapper;
+using Domain.Entity;
+using Domain.Repository;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace Application.ConfigFileSecondKindService
+{
+    public class ConfigFileSecondKindService : IConfigFileSecondKindService
+    {
+        private readonly IConfigFileSecondKindRepository _secondKind;
+        private readonly IMapper _mapper;
+
+        public ConfigFileSecondKindService(IConfigFileSecondKindRepository secondKind, IMapper mapper)
+        {
+            _secondKind = secondKind;
+            _mapper = mapper;
+        }
+        public List<ConfigFileSecondKindSelectDto> SelectSecondKind(string firstKindId)
+        {
+            List<ConfigFileSecondKind> secondKinds = _secondKind.SelectII(firstKindId);
+            return _mapper.Map<List<ConfigFileSecondKindSelectDto>>(secondKinds);
+        }
+    }
+}

@@ -1,0 +1,35 @@
+﻿using AutoMapper;
+using Domain.Entity;
+using Domain.Repository;
+
+namespace Application.EngagemajorreleaseService
+{
+    public class EngagemajorreleaseService : IEngagemajorreleaseService
+    {
+        private readonly Iengage_major_releaseRepository _repository;
+        private readonly IMapper mapper;
+
+        public EngagemajorreleaseService(Iengage_major_releaseRepository repository, IMapper mapper)
+        {
+            this._repository = repository;
+            this.mapper = mapper;
+        }
+
+        /// <summary>
+        /// 添加职位发布
+        /// </summary>
+        public int Add(EngagemajorreleaseAddDto majorRelease)
+        {
+            return _repository.Add(mapper.Map<EngageMajorRelease>(majorRelease));
+        }
+
+        /// <summary>
+        /// 查询职位发布（原bind方法）
+        /// </summary>
+        public List<EngagemajorreleaseSelectDto> Select()
+        {
+            List<EngageMajorRelease> list = _repository.Select();
+            return mapper.Map<List<EngagemajorreleaseSelectDto>>(list);
+        }
+    }
+}

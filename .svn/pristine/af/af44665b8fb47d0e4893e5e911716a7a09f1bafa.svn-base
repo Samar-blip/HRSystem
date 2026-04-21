@@ -1,0 +1,28 @@
+﻿using Application.ConfigFileFirstKindService;
+using Application.ConfigFileSecondKindService;
+using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Mvc;
+
+namespace WebApplication1.Controllers
+{
+    [ApiController]
+    [Route("[controller]/[action]")]
+    public class ConfigFileSecondKindController : ControllerBase
+    {
+        public readonly IConfigFileSecondKindService configFileSecondKind;
+        public ConfigFileSecondKindController(IConfigFileSecondKindService configFileSecondKind)
+        {
+            this.configFileSecondKind = configFileSecondKind;
+        }
+        /// <summary>
+        /// II级分类查询
+        /// </summary>
+        /// <param name="firstKindId"></param>
+        /// <returns></returns>
+        [HttpPost]
+        public List<ConfigFileSecondKindSelectDto> select(string firstKindId)
+        {
+            return configFileSecondKind.SelectSecondKind(firstKindId);
+        }
+    }
+}

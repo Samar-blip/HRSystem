@@ -1,0 +1,23 @@
+﻿using Domain.Entity;
+using Domain.Repository;
+using SqlCore;
+
+namespace EFCore.Repositorys
+{
+    public class UsersRepositorys : IUsersRepository
+    {
+        private readonly SqlSugarUsersContext _context;
+
+        public UsersRepositorys(SqlSugarUsersContext context)
+        {
+            _context = context;
+        }
+
+        public Users Login(Users users)
+        {
+            return _context.sqlSugarClient.Queryable<Users>()
+                .Where(u => u.U_name == users.U_name && u.U_password == users.U_password)
+                .First();
+        }
+    }
+}

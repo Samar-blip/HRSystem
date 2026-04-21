@@ -1,0 +1,9 @@
+﻿using Domain.Entity;
+namespace Domain.Repository
+{
+    public interface Iengage_major_releaseRepository
+    {
+        List<EngageMajorRelease> bind(EngageMajorRelease majorRelease);
+        int Add(EngageMajorRelease majorRelease);
+    }
+}

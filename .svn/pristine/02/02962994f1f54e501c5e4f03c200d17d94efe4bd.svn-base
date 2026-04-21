@@ -1,0 +1,29 @@
+﻿using Domain.Entity;
+using Domain.Repository;
+using SqlCore;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace EFCore.Repositorys
+{
+    public class ConfigPublicCharRepositorys : IConfigPublicCharRepository
+    {
+        private readonly SqlSugarUsersContext _context;
+
+        public ConfigPublicCharRepositorys(SqlSugarUsersContext context)
+        {
+            _context = context;
+        }
+
+        public List<ConfigPublicChar> SelectByKind(string attributeKind)
+        {
+            return _context.sqlSugarClient.Queryable<ConfigPublicChar>()
+                .Where(c => c.Attribute_kind == attributeKind)
+                .OrderBy(c => c.Pbc_id)
+                .ToList();
+        }
+    }
+}

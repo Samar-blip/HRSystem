@@ -1,0 +1,20 @@
+﻿using Domain.Entity;
+using Domain.Repository;
+
+namespace Application.UsersService
+{
+    public class IUsersService : UsersService
+    {
+        private readonly UsersRepository _usersRepository;
+
+        // 构造函数注入
+        public IUsersService(UsersRepository usersRepository)
+        {
+            _usersRepository = usersRepository;
+        }
+        public Users Login(Users users)
+        {
+            return _usersRepository.Login(users);
+        }
+    }
+}

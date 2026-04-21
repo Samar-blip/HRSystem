@@ -1,0 +1,49 @@
+﻿using Application.MajorChangeService;
+using Domain.Entity;
+using Microsoft.AspNetCore.Mvc;
+
+namespace WebApplication1.Controllers
+{
+    [ApiController]
+    [Route("[controller]/[action]")]
+    public class MajocChangeController : Controller
+    {
+        private IMajorChangeServices _service;
+        public MajocChangeController(IMajorChangeServices service)
+        {
+            _service = service;
+        }
+        /// <summary>
+        /// 添加审核
+        /// </summary>
+        /// <param name="addDto"></param>
+        /// <returns></returns>
+        [HttpPost]
+        public int Add(MajorChangeAddDto addDto)
+        {
+            return _service.Add(addDto);
+        }
+
+        /// <summary>
+        /// 查询全部申请信息
+        /// </summary>
+        /// <param name="PageSize"></param>
+        /// <param name="PageNum"></param>
+        /// <returns></returns>
+        [HttpPost]
+        public FenYe<MajorChangeSelectDto> SelectAll(int PageSize, int PageNum)
+        {
+            return _service.SelectAll(PageSize, PageNum);
+        }
+        /// <summary>
+        /// 修改通过
+        /// </summary>
+        /// <param name="updateDto"></param>
+        /// <returns></returns>
+        [HttpPost]
+        public int Update(MajorChangeUpdateDto updateDto)
+        {
+            return _service.Update(updateDto);
+        }
+    }
+}

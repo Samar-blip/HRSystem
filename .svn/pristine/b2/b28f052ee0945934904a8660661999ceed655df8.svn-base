@@ -1,0 +1,27 @@
+﻿using Application.ConfigPublicCharService;
+using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Mvc;
+
+namespace WebApplication1.Controllers
+{
+    [ApiController]
+    [Route("[controller]/[action]")]
+    public class ConfigPublicCharController : ControllerBase
+    {
+        public readonly IConfigPublicCharService _configPublicCharService;
+        public ConfigPublicCharController(IConfigPublicCharService configPublicCharService)
+        {
+            _configPublicCharService = configPublicCharService;
+        }
+        /// <summary>
+        /// 招聘类型查询
+        /// </summary>
+        /// <param name="attributeKind"></param>
+        /// <returns></returns>
+        [HttpPost]
+        public List<ConfigPublicCharSelectDto> SelectByKind(string attributeKind)
+        {
+            return _configPublicCharService.SelectByKind(attributeKind);
+        }
+    }
+}

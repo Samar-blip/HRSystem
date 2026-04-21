@@ -1,0 +1,23 @@
+﻿using Domain.Entity;
+using Domain.Repository;
+using SqlCore;
+
+namespace EFCore.Repositorys
+{
+    public class ConfigMajorKindRepositorys : IConfigMajorKindRepository
+    {
+        private readonly SqlSugarUsersContext _context;
+
+        public ConfigMajorKindRepositorys(SqlSugarUsersContext context)
+        {
+            _context = context;
+        }
+
+        public List<ConfigMajorKind> SelectAll()
+        {
+            return _context.sqlSugarClient.Queryable<ConfigMajorKind>()
+                .OrderBy(m => m.Major_kind_id)
+                .ToList();
+        }
+    }
+}

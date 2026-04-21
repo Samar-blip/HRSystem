@@ -1,0 +1,9 @@
+﻿using Domain.Entity;
+
+namespace Application.UsersService
+{
+    public interface UsersService
+    {
+        Users Login(Users users);
+    }
+}

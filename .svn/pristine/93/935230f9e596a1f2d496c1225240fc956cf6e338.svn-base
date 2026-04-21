@@ -1,0 +1,21 @@
+﻿using Domain.Entity;
+
+namespace Domain.Repository
+{
+    public interface IMajorChangeRepository
+    {
+        int Add(MajorChange majorChange);
+        FenYe<MajorChange> SelectAll(int PageSize, int PageNum, short check_status);
+        FenYe<MajorChange> Query(
+      string first_kind_id, string first_kind_name,
+      string second_kind_id, string second_kind_name,
+      string third_kind_id, string third_kind_name,
+      string major_kind_id, string major_kind_name,
+      string major_id, string major_name,
+      DateTime? startDate, DateTime? endDate,
+      int pageNum, int pageSize);
+
+        int Update(MajorChange updateDto);
+        MajorChange GetById(int id);
+    }
+}

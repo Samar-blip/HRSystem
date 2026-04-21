@@ -1,0 +1,62 @@
+﻿using AutoMapper;
+using Domain.Entity;
+using Domain.Repository;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace Application.HumanFileService
+{
+    public class HumanFileService : IHumanFileService
+    {
+        public readonly IHumanFileResitory _repository;
+        public readonly IMapper _mapper;
+        public HumanFileService(IHumanFileResitory repository, IMapper mapper)
+        {
+            _repository = repository;
+            _mapper = mapper;
+        }
+
+        public int Add(HumanFileAddDto addDto)
+        {
+            throw new NotImplementedException();
+        }
+
+        public int Check(short id, short status, string checker, string checkComment = "")
+        {
+            throw new NotImplementedException();
+        }
+
+        public int Delete(short id, string deleter)
+        {
+            throw new NotImplementedException();
+        }
+
+        public int DeletePermanently(short id)
+        {
+            throw new NotImplementedException();
+        }
+
+        public HumanFileSelectDto GetById(short id)
+        {
+            throw new NotImplementedException();
+        }
+
+        public int Recover(short id, string recoverer)
+        {
+            throw new NotImplementedException();
+        }
+
+        public FenYe<HumanFileSelectDto> Select(int page, int size, string keyword = "", short? checkStatus = null)
+        {
+            throw new NotImplementedException();
+        }
+
+        public int Update(HumanFileUpdateDto updateDto)
+        {
+            throw new NotImplementedException();
+        }
+    }
+}

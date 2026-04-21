@@ -1,0 +1,42 @@
+﻿using Domain.Entity;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace Domain.Repository
+{
+    public interface IConfigFileSecondKindRepository
+    {
+     
+        List<ConfigFileSecondKind> SelectII(string firstKindId);
+
+        
+        List<ConfigFileSecondKind> GetAll();
+
+       
+        ConfigFileSecondKind GetById(short fsk_id);
+
+      
+        int Add(ConfigFileSecondKind entity);
+
+  
+        int Update(ConfigFileSecondKind entity);
+
+      
+        int Delete(short fsk_id);
+
+   
+        bool IsIdExists(string secondKindId, short? excludeId = null);
+
+    
+        bool IsNameExists(string secondKindName, short? excludeId = null);
+
+  
+        bool HasChildren(string secondKindId);
+
+ 
+        string GetMaxSecondKindId();
+    }
+}

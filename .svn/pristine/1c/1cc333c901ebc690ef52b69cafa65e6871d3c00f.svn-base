@@ -1,0 +1,50 @@
+﻿using Domain.Entity;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace Domain.Repository
+{
+    /// <summary>
+    /// 人力资源档案仓储接口
+    /// </summary>
+    public interface IHumanFileResitory
+    {
+      
+        int Add(HumanFile humanFile);
+
+    
+        int Update(HumanFile humanFile);
+
+     
+        FenYe<HumanFile> Select(int page, int size, string keyword = "", short? checkStatus = null, bool? fileStatus = true);
+
+     
+        HumanFile GetById(short id);
+
+       
+        HumanFile GetByIdCard(string idCard);
+
+       
+        string GenerateHumanId();
+
+        int SoftDelete(short id, string deleter);
+
+      
+        int Recover(short id, string recoverer);
+
+       
+        int DeletePermanently(short id);
+
+     
+        FenYe<HumanFile> GetDeletedList(int page, int size, string keyword = "");
+
+     
+        int Check(short id, short status, string checker);
+
+       
+        string GetMaxHumanId();
+    }
+}

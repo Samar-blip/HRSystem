@@ -1,0 +1,14 @@
+﻿using Domain.Entity;
+
+namespace Application.EngagemajorreleaseService
+{
+    public interface IEngagemajorreleaseService
+    {
+        int Add(EngagemajorreleaseAddDto majorRelease);
+
+        List<EngagemajorreleaseSelectDto> Select();
+        //int Add(EngagemajorreleaseAddDto majorRelease);
+        //int Delete(EngagemajorreleaseDeleteDto deleteDto);
+        //int Update(EngagemajorreleaseUpdateDto updateDto);
+    }
+}

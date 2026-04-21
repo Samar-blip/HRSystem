@@ -1,0 +1,51 @@
+﻿using Domain.Entity;
+using Domain.Repository;
+using SqlCore;
+using SqlSugar;
+
+namespace EFCore.Repositorys
+{
+    public class MajorChangeRepositorys : IMajorChangeRepository
+    {
+
+        public readonly SqlSugarUsersContext sqlSugarUsersContext;
+        public MajorChangeRepositorys(SqlSugarUsersContext sqlSugarUsersContext)
+        {
+            this.sqlSugarUsersContext = sqlSugarUsersContext;
+        }
+
+        public int Add(MajorChange majorChange)
+        {
+            majorChange.Check_status = 0;
+            majorChange.Regist_time = DateTime.Now;
+
+            // 同步插入
+            return sqlSugarUsersContext.sqlSugarClient.Insertable(majorChange).ExecuteCommand();
+        }
+
+        public FenYe<MajorChange> SelectAll(int PageSize, int PageNum, short check_status)
+        {
+            var total = 0;
+            var list = sqlSugarUsersContext.sqlSugarClient.Queryable<MajorChange>()
+                .Where(m => m.Check_status == check_status)
+                .OrderBy(m => m.Regist_time, OrderByType.Desc)
+                .ToPageList(PageNum, PageSize, ref total);
+
+            return new FenYe<MajorChange> { Total = total, Data = list };
+        }
+
+        public int Update(MajorChange updateDto)
+        {
+            return sqlSugarUsersContext.sqlSugarClient.Updateable<MajorChange>()
+           .SetColumns(it => new MajorChange
+           {
+               Check_status = updateDto.Check_status,
+               Check_reason = updateDto.Check_reason,
+               Checker = updateDto.Checker,
+               Check_time = updateDto.Check_time ?? DateTime.Now
+           })
+           .Where(it => it.Mch_id == updateDto.Mch_id)
+           .ExecuteCommand();
+        }
+    }
+}

@@ -1,0 +1,24 @@
+﻿using AutoMapper;
+using Domain.Entity;
+using Domain.Repository;
+
+namespace Application.ConfigMajorKindService
+{
+    public class ConfigMajorKindService : IConfigMajorKindService
+    {
+        private readonly IConfigMajorKindRepository _majorKindRepository;
+        private readonly IMapper _mapper;
+
+        public ConfigMajorKindService(IConfigMajorKindRepository majorKindRepository, IMapper mapper)
+        {
+            _majorKindRepository = majorKindRepository;
+            _mapper = mapper;
+        }
+
+        public List<ConfigMajorKindSelectDto> SelectAll()
+        {
+            List<ConfigMajorKind> majorKinds = _majorKindRepository.SelectAll();
+            return _mapper.Map<List<ConfigMajorKindSelectDto>>(majorKinds);
+        }
+    }
+}
